@@ -2,9 +2,11 @@ To be able to track their music, a user needs an account. This includes having a
 # SQL Database
 This is a sql database that has been containerized with docker; in order to run the app, this must be healthy. Instructions on how to start up the database can be found in the "Docker" tab of this wiki.
 The "User" SQL database has 3 variables associated with it:
-```username = VARCHAR(256): the plaintext of the user's username
+```
+username = VARCHAR(256): the plaintext of the user's username
 password = CHAR(32): the BCrypt hash for the user's password
-salt = CHAR(12): a unique 12-char string attached to the password before hashing ```
+salt = CHAR(12): a unique 12-char string attached to the password before hashing 
+```
 
 
 # Registration
