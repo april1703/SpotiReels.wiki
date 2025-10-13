@@ -13,7 +13,7 @@ Since the SQL container doesn't require any build, running the SQL container is 
 ```
 docker-compose up mysql-users
 ```
-###2. Setting up the Service Server
+### 2. Setting up the Service Server
 The service server runs in an Apache container, and thus requires setup of NPM. Luckily, Docker does most of the footwork for us. Start by building the container:
 ```
 docker-compose build service-server
@@ -22,7 +22,7 @@ Once this is fully built, the container can now be run:
 ```
 docker-compose up service-server
 ```
-###3. Setting up the React Development Server (Main App)
+### 3. Setting up the React Development Server (Main App)
 This service is also in an Apache container and requires some dependencies before it runs. Build the container first:
 ```
 docker-compose build main-app
@@ -31,7 +31,7 @@ Once this is done, the container can be run:
 ```
 docker-compose up main-app
 ```
-##Closing Containers
+## Closing Containers
 If you are debugging and need to reset the environment, you must first pull the containers from the Docker engine; if not, your changes will not be reflected. Do this by using "down":
 ```
 docker-compose down mysql-users
@@ -39,5 +39,5 @@ docker-compose down service-server
 docker-compose down main-app
 ```
 Once an app is pulled down, it must be rebuilt. Thus, use the previous steps of how to run SpotiReelsTagram to recontainerise and run the application.
-###Errors
+## Errors
 If you encounter any docker errors, please take a screenshot of the error message and DM me the image plus a description of what you were doing beforehand, and I will attempt to help you with your Dockering.
