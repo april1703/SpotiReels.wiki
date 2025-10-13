@@ -1,3 +1,1 @@
-Sarah
-
 The Search bar is contained in the `Search` page where the user can enter a song/artist/album in the text box. Once the user clicks the settings icon on the `sidebar`, they are taken to the `Search` page. This is possible through calling Spotify's API. The page updates depending on each character the user types. Once the user clicks on a song, the player hot bar updates with the song that the user chose. 
