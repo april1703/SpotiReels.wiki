@@ -1,5 +1,3 @@
-Sarah
-
 This page is for when a user wants to make a change to their account or app. The `Settings` page contains:
 * A text bar for the user to change their display name
 * A dropdown for the user to change location
