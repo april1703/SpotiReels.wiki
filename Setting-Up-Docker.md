@@ -1,1 +1,1 @@
-Sadie - user story
+The SpotiReelsTagram application uses lots of different packages, and keeping track of dependencies and what works for each developer's computer is difficult; thus, SpotiReelsTagram is made to be run on Docker.
