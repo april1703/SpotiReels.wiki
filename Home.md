@@ -10,4 +10,5 @@ Before you begin, have the following install:
 
 ### Run the Application
 In the server file `npm run devStart`
+
 In the client file `npm start`
