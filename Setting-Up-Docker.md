@@ -1,1 +1,2 @@
-The SpotiReelsTagram application uses lots of different packages, and keeping track of dependencies and what works for each developer's computer is difficult; thus, SpotiReelsTagram is made to be run on Docker.
+The SpotiReelsTagram application uses lots of different packages, and keeping track of dependencies and what works for each developer's computer is difficult; thus, SpotiReelsTagram was made to be run on Docker.
+This includes having three separate containers for the app, the service server, and the user database. Each container has a defined packages.json file, a dockerfile for setup, and a .env variable for secrets.
