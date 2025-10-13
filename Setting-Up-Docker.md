@@ -4,7 +4,9 @@ This includes having three separate containers for the app, the service server, 
 
 ## How to run SpotiReelsTagram
 To begin, make sure Docker Compose's engine is running. On windows, this can be checked by pressing the "up" arrow in the bottom left corner, and looking for the Docker icon, as shown here.
+
 <img width="332" height="190" alt="image" src="https://github.com/user-attachments/assets/7225b580-77ed-4958-848e-e1654b31ed6f" />
+
 Clicking on the Docker icon should take you to the compose app. If this icon is not there, then open the Docker Compose app as you would any other Windows application (searching in search bar, clicking on app).
 ### 1. Setting up SQL
 Since the SQL container doesn't require any build, running the SQL container is only one command:
