@@ -34,6 +34,13 @@ Return: HTTP confirmation with a status and message
 ```
 The change explicit function changes the boolean value of the user's "isExplicit" field. If this is successful, a 200 status is returned.
 
+### Change Lighting Mode
+```
+Params: username:String, isLightingModeRequest:String(TRUE|FALSE)
+Return: HTTP confirmation with a status and message
+```
+The change lighting mode function changes the boolean value of the user's "isDarkMode" field. If this is successful, a 200 status is returned.
+
 ## Other Functions
 This section discusses the different private helper functions in the backend
 
