@@ -3,46 +3,108 @@ SpotiReels communicates with a backend server to maintain the correct access con
 ## Spotify API Authentication and Health Check
 <>
 
+## SQL Database Connection and Health Check
+This piece of code establishes a connection function for the SQL database and tests if the connection is healthy.
+
+*Owner: Sadie Ann*
+
 ## User Management POST Calls
 This section discusses the different functions that work with requests to the "users" database.
 
+*Owner: Sadie Ann*
+
 ### Registration
 ```
-Params: username:String, spotifyUsername:String, email:String, password:String
-Return: HTTP confirmation with a status and message  
+Request: "/register" params(username:String, spotifyUsername:String, email:String, password:String)
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 403:INVALID CHARACTERS
+- 409:ALREADY EXISTS ERROR
+- 500:NETWORK ERROR
+
 ```
-The registration function creates a new entry into the "users" database, and inserts the new user's data into it's own table. The function will also establish a unique 12-character salt and a hash for the password using Crypto and BCrypt, respectively. All preferences on registration are set to default (ie. isDarkMode = False, isExplicit = False). If this is done successfully, a 200 status is returned.
+The registration function creates a new entry into the "users" database, and inserts the new user's data into it's own table. The function will also establish a unique 12-character salt and a hash for the password using Crypto and BCrypt, respectively. All preferences on registration are set to default (ie. isDarkMode = False, isExplicit = False).
 
 ### Login
 ```
-Params: username:String, password:String
-Return: HTTP confirmation with a status and message
+Request: "/login" params(username:String, password:String)
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 403:INVALID CHARACTERS | INCORRECT PASSWORD
+- 404:USER NOT FOUND
+- 500:NETWORK ERROR
 ```
-The login function searches the SQL database for an existing user, and retrieves that user's unique salt and hashed password. Then, the function recreates the password by concatenating the salt with the entered password and the server's pepper, and compares the resulting hash to the one in the database. If they match, a 200 status is returned. 
+The login function searches the SQL database for an existing user, and retrieves that user's unique salt and hashed password. Then, the function recreates the password by concatenating the salt with the entered password and the server's pepper, and compares the resulting hash to the one in the database.
 
 ### Change Password
 ```
-Params: username:String, currentPassword:String, proposedPassword:String
-Return: HTTP confirmation with a status and message
+Request: "/changePassword" params(username:String, currentPassword:String, proposedPassword:String)
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 403: INVALID CHARACTERS | INCORRECT PASSWORD
+- 404: USER NOT FOUND
+- 500: NETWORK ERROR
 ```
-The change password function searches the SQL database for a user, and retrieves that user's unique salt and hashed password. Similarly to the login function, the password is recreated by concatenating the user's salt with the entered password and the server's pepper, and the resulting hash is compared to the one in the database. If these match, a new 12-character salt is created for the user, and the user's previous salt and hashed password are replaced by the new salt and the resulting hash of the new salt concatenated with the new password and the server's pepper. If no errors occur and the replacement is successful, a 200 status is returned.
+The change password function searches the SQL database for a user, and retrieves that user's unique salt and hashed password. Similarly to the login function, the password is recreated by concatenating the user's salt with the entered password and the server's pepper, and the resulting hash is compared to the one in the database. If these match, a new 12-character salt is created for the user, and the user's previous salt and hashed password are replaced by the new salt and the resulting hash of the new salt concatenated with the new password and the server's pepper.
 
 ### Change Explicit
 ```
-Params: username:String, isExplicitRequest:String(TRUE|FALSE)
-Return: HTTP confirmation with a status and message
+Request: "/changeExplicit" params(username:String, isExplicitRequest:String(TRUE|FALSE))
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 500:NETWORK ERROR
 ```
-The change explicit function changes the boolean value of the user's "isExplicit" field. If this is successful, a 200 status is returned.
+The change explicit function changes the boolean value of the user's "isExplicit" field.
 
 ### Change Lighting Mode
 ```
-Params: username:String, isLightingModeRequest:String(TRUE|FALSE)
-Return: HTTP confirmation with a status and message
+Request: "/changeLightingMode" params(username:String isLightingModeRequest:String(TRUE|FALSE))
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 500:NETWORK ERROR
 ```
-The change lighting mode function changes the boolean value of the user's "isDarkMode" field. If this is successful, a 200 status is returned.
+The change lighting mode function changes the boolean value of the user's "isDarkMode" field.
 
+## Following Management POST/GET Calls
+This section discusses the different functions that work with requests to the "following" database.
+
+*Owner: Sadie Ann*
+
+### Add Following
+```
+Request: "/addFollowing" params(username:String, following_username:String)
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 403:INVALID CHARACTERS
+- 409:ALREADY FOLLOWING
+- 500:NETWORK ERROR
+```
+The add following function adds a new entry into the following table, in such a way that the username is the user and the following_username is who the user wants to follow.
+
+### Remove Following
+```
+Request: "/removeFollowing" params(username:String, following_username:String)
+Return: HTTP confirmation with a status and message:
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:NETWORK ERROR
+```
+The remove following function removes an entry from the following table, in such a way that the username is the user and the following_username is who the user wants to stop following.
+
+### Get Following List
+```
+Request: "/getFollowing" params(username:String)
+Return: HTTP confirmation with a status and a message/SQL list (on 200)
+- 200:OK, SENT LIST
+- 403:INVALID CHARACTERS
+- 404:USER NOT FOUND
+- 500:NETWORK ERROR
+```
+The get following function takes a user and searches for all instances of that username in the following SQL table, such that what is returned is a list of tuples of the user and who that user is following. If the user isn't following anyone, or any other error occurs, a message is sent instead.
 ## Other Functions
 This section discusses the different private helper functions in the backend
+
+*Owner: Sadie Ann*
 
 ### Regex Check
 ```
