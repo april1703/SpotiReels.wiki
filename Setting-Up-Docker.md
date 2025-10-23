@@ -13,6 +13,8 @@ Since the SQL container doesn't require any build, running the SQL container is 
 ```
 docker-compose up mysql-users
 ```
+**NOTE:** Wait for this terminal to finish setting up before you start the backend! The completed process should look similar to the following:
+<img width="1489" height="99" alt="image" src="https://github.com/user-attachments/assets/a9c9b3ad-abe6-4e2c-aad7-c9225e249f59" />
 
 ### 2. Setting up the Backend Server
 The service server runs in an Apache container, and thus requires setup of NPM. Luckily, Docker does most of the footwork for us. Start by building the container:
@@ -23,6 +25,8 @@ Once this is fully built, the container can now be run:
 ```
 docker-compose up server
 ```
+You'll know this has worked if you get the following:
+<img width="635" height="164" alt="image" src="https://github.com/user-attachments/assets/780471cb-d489-4b2d-b220-571394b23e78" />
 
 ### 3. Setting up the React Development Server (Client)
 This service is also in an Apache container and requires some dependencies before it runs. Build the container first:
@@ -42,6 +46,8 @@ docker-compose down server
 docker-compose down client
 ```
 Once an app is pulled down, it must be rebuilt. Thus, use the previous steps of how to run SpotiReelsTagram to recontainerize and run the application.
+
+**NOTE:** The backend utilizes Nodemon, and the frontend utilizes React scripts, so you shouldn't have to rebuild the containers with every little change! You will know that these are working if, when you make a change to any JS files, the terminal states it is recompiling. Please note THIS ONLY WORKS FOR JAVASCRIPT FILES; if you change a different type of file (ie. .env, .sql, etc.), you must rebuild the container!
 
 ## Errors
 If you encounter any docker errors, please take a screenshot of the error message and DM me the image plus a description of what you were doing beforehand, and I will attempt to help you with your Dockering.
