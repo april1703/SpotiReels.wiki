@@ -1,4 +1,4 @@
-# Welcome to the SpotiReelsTagram wiki! 
+# Welcome to the SpotiReels wiki! 
 
 This application is a demake of spotify and an added reels feature. The frontend is built using JavaScript with React framework.
 
