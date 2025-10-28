@@ -66,7 +66,7 @@ Return: HTTP confirmation with a status and message:
 The change lighting mode function changes the boolean value of the user's "isDarkMode" field.
 
 ## Following Management POST/GET Calls
-This section discusses the different functions that work with requests to the "following" database.
+This section discusses the different functions that work with requests to the "following" table.
 
 *Owner: Sadie Ann*
 
@@ -101,6 +101,75 @@ Return: HTTP confirmation with a status and a message/SQL list (on 200)
 - 500:NETWORK ERROR
 ```
 The get following function takes a user and searches for all instances of that username in the following SQL table, such that what is returned is a list of tuples of the user and who that user is following. If the user isn't following anyone, or any other error occurs, a message is sent instead.
+
+## Playlist POST Calls
+This section discusses the different functions that work with requests to the playlist tables.
+
+### Add To Playlist
+```
+Request: "/addToPlaylist" params(username:String, playlist_name:String, song_name:String)
+Return: HTTP confirmation with a status and a message
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:DATABASE ERROR
+```
+The add to playlist function takes a user, the target playlist, and the name of a song, and stores this information in the playlist_contents SQL database, such that the song is now associated with the infinitely scaling playlist.
+
+### Remove From Playlist
+```
+Request: "/removeFromPlaylist" params(username:String, playlist_name:String, song_name:String)
+Return: HTTP confirmation with a status and a message
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:DATABASE ERROR
+```
+The remove from playlist function takes a user, the target playlist, and the name of a song, and removes any instances of these three from the playlist_contents database, such that the song is no longer associated with that playlist.
+
+### Get playlist
+```
+Request: "/getPlaylist" params(username:String, playlist_name:String)
+Return: HTTP confirmation with a status and a message/JSON body (on 200)
+- 200:OK, SENT LIST
+- 403:INVALID CHARACTERS
+- 404:NOT FOUND
+- 500:DATABASE ERROR
+```
+The get playlist function takes a user and a playlist name, and retrieves all the associated songs. This is then returned (on 200) as a JSON object. 
+
+## Liked List POST Calls
+This section discusses the different functions that work with requests to the liked songs table.
+
+### Add To Liked
+```
+Request: "/addLiked" params(username:String, song_name:String)
+Return: HTTP confirmation with a status and a message
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:DATABASE ERROR
+```
+The add to liked function takes a user and a song, and adds an instance of these two to the liked table, such that the song is associated with the user's infinitely-scaling liked songs list.
+
+### Remove From Liked
+```
+Request: "/removeLiked" params(username:String, song_name:String)
+Return HTTP confirmation with a status and a message
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:DATABASE ERROR
+```
+The remove from liked function takes a user and a song, and removes any instances of these two from the liked table, such that the song is no longer associated with the user's liked songs list.
+
+### Get Liked
+```
+Request: "/getLiked" params(username:String)
+Return HTTP confirmation with a status and a message/JSON body (on 200)
+- 200:OK, LIST SENT
+- 403:INVALID CHARACTERS
+- 404:NOT FOUND
+- 500:DATABASE ERROR
+```
+The get liked function takes a user and returns all the songs associated with this user's liked songs list. This is then returned (on 200) as a JSON object.
+
 ## Other Functions
 This section discusses the different private helper functions in the backend
 
