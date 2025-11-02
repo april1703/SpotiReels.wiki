@@ -78,3 +78,4 @@ The `Player` component provides the playback controls and song information inter
 |`Song Progress`| Displays current playback time and total duration |
 
 ---
+_Owner: April Gauthreaux_
