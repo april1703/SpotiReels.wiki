@@ -15,6 +15,19 @@ The `LikedSongs.js` page displays all of a user's Spotify Liked Songs in a scrol
 * Handle authentication errors
 * User Interface grid layout
 
-## Key Functions
+### Key Functions
 * **Spotify API fetching:** Retrieves current user's "Liked Songs" playlist from Spotify by using `app.get('/spotify/liked')`.
-* **State Management:** Tracks liked songs, loading states and errors using `useState`. 
+* **State Management:** Tracks liked songs, loading states and errors using `useState`.
+* **Token Handling:** Uses `useMemo` to ensure stable headers when the Spotify token changes.
+
+| State Variable | Description |
+| -------------- | ----------- |
+| items | Array of liked songs |
+| loading | Boolean flag for pagination, prevents duplicates |
+| error | Human-readable string of errors for user to debug |
+| offset | Numeric cursor for pagination |
+| total | Total number of liked tracks |
+
+## Like/Unlike Feature
+### **Like Button**
+* Created 
