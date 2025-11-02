@@ -14,3 +14,7 @@ The `LikedSongs.js` page displays all of a user's Spotify Liked Songs in a scrol
 * Allow users to unlike tracks via backend API
 * Handle authentication errors
 * User Interface grid layout
+
+## Key Functions
+* **Spotify API fetching:** Retrieves current user's "Liked Songs" playlist from Spotify by using `app.get('/spotify/liked')`.
+* **State Management:** Tracks liked songs, loading states and errors using `useState`. 
