@@ -2,7 +2,7 @@
 
 
 ## Overview
-These components provide interactive modal windows for users to create new Spotify playlists, add to playlists using songs from the Search page results, add songs to playlists from the currently playing song in the Playerbar, and view the contents of a playlist from the homescreen directly within the SpotiReels application. It connects to Spotify's Web API to utilize these features using their access token and automatically closes once a playlist is created, or a song is added. 
+These components provide interactive modal windows for users to create new Spotify playlists, add to playlists using songs from the Search page results and from the currently playing song in the Playerbar, and view and edit the contents of a playlist from the homescreen directly within the SpotiReels application. It connects to Spotify's Web API to utilize these features using their access token and automatically closes once a playlist is created, or a song is added. 
 
 # `CreatePlaylistPopup.jsx` 
 
@@ -31,7 +31,6 @@ When the user submits the form, the component sends a `POST` request to the Spot
 
 # `AddToPlaylistPopup.jsx` 
 
-
 This popup appears when the user clicks the **"+ Add"** button that appears above the top right of the playerbar when a song is playing, and also appears on every search result within the search page.
 
 ### Responsibilities
@@ -39,4 +38,16 @@ This popup appears when the user clicks the **"+ Add"** button that appears abov
 * Fetch and store the current Spotify user's ID
 * Handles playlist additions through Spotify's Web API
 * Display feedback (loading, success, or error message)
+* Reset input fields and close after successful additions.
+
+# `PlaylistContentPopup.jsx` 
+
+This popup appears when a user clicks on a playlist tab from the user's playlists that populate the homescreen.
+
+### Responsibilities
+* Render a modal popup interface for viewing and editing the contents of a playlist.
+* Fetch and store the current Spotify user's ID
+* Handles playlist changes (name changes, description changes, etc.) through Spotify's Web API
+* Display feedback (loading, success, or error message)
+* Allows for playback by choosing individual songs within a playlist and passing the songID to the playerbar.
 * Reset input fields and close after successful additions.
