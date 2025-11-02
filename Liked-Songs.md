@@ -29,5 +29,13 @@ The `LikedSongs.js` page displays all of a user's Spotify Liked Songs in a scrol
 | total | Total number of liked tracks |
 
 ## Like/Unlike Feature
-### **Like Button**
-* Created 
+### Overview
+* A user can like and unlike songs using the `LikeButton`.
+### **UI**
+* Heart shaped button on top right of each card when searching on `Search` page.
+* When in unlike state, heart is not filled.
+* When in like state, heart is filled.
+
+### **Functionality**
+* 
+
