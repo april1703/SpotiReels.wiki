@@ -102,6 +102,17 @@ Return: HTTP confirmation with a status and a message/SQL list (on 200)
 ```
 The get following function takes a user and searches for all instances of that username in the following SQL table, such that what is returned is a list of tuples of the user and who that user is following. If the user isn't following anyone, or any other error occurs, a message is sent instead.
 
+### Find Users
+```
+Request: "/searchUser" params(query:String)
+Return: HTTP confirmation with a status and a message/JSON body (on 200)
+- 200:OK, SENT LIST
+- 403:INVALID CHARACTERS
+- 404:NO RESULTS FOUND
+- 500: DATABASE ERROR
+```
+The find users function takes a string and searches the users table for instances of said substring in the "username" variable, such that what is returned is a list of users whose usernames contain "query" as a substring.
+
 ## Playlist POST Calls
 This section discusses the different functions that work with requests to the playlist tables.
 
@@ -169,6 +180,31 @@ Return HTTP confirmation with a status and a message/JSON body (on 200)
 - 500:DATABASE ERROR
 ```
 The get liked function takes a user and returns all the songs associated with this user's liked songs list. This is then returned (on 200) as a JSON object.
+
+## Post POST Calls
+This section discusses the different functions that work with requests to the posts table.
+
+### Create Post
+```
+Request: "/createPost" params(username:String, song_title:String, post_body:String)
+Return HTTP confirmation with a status and a message
+- 200:OK
+- 403:INVALID CHARACTERS
+- 500:DATABASE ERROR
+```
+The create post function takes a user, a song title, and a post body (or description) and creates a new entry in the post table. 
+
+### Get Following Posts
+```
+Request: "/getFollowingPost" params(username:String)
+Return HTTP confirmation with a status and a message/JSON body (on 200)
+- 200:OK, LIST SENT
+- 403:INVALID CHARACTERS
+- 404:NO POSTS FOUND
+- 500:DATABASE ERROR
+```
+The get following posts function takes a user, finds who the user is following, and retrieves all the following's posts, sorted by timestamp.
+
 
 ## Other Functions
 This section discusses the different private helper functions in the backend
