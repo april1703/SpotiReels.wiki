@@ -1,7 +1,7 @@
 # Reels page
 Page in which the user can look to see which songs other users have posted. They can interact with posts by liking, disliking, commenting, or adding that song to their liked songs page.
 
-##CREATING POSTS
+## Creating posts
 The right-hand sidebar includes a post composer, allowing users to create new posts by searching for a song and adding an optional caption.
 At the end of the feed, users also see recommended accounts to follow.
 
